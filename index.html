@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrownQuest Royal — Tactical Offline Board &amp; Dice Game</title>
+  <meta name="description" content="CrownQuest Royal brings Classic Ludo rules, Royal Shields, +2 Boosts, Mercy Crown rescues, and Serpents 100 together in a 100% offline Android board game." />
+  <link rel="icon" type="image/png" href="assets/icon_512.png" />
+  <style>
+    :root {
+      --bg: #0d0b1a;
+      --surface: #16122e;
+      --card: #211b42;
+      --border: #393066;
+      --gold: #fbbf24;
+      --crimson: #fb7185;
+      --emerald: #34d399;
+      --sapphire: #38bdf8;
+      --text: #f8fafc;
+      --muted: #b4b0d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1f1746 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 11, 26, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .nav-links { display: flex; gap: 20px; font-weight: 600; font-size: 0.95rem; flex-wrap: wrap; }
+    .hero {
+      padding: 56px 0 42px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+    h1 span { color: var(--gold); }
+    .lead { color: var(--muted); font-size: 1.08rem; margin: 0 0 26px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--gold); color: var(--bg); }
+    .btn-secondary { border: 1.5px solid var(--border); color: var(--text); background: var(--surface); }
+    .hero-banner {
+      width: 100%;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+    }
+    section { padding: 48px 0; }
+    h2 { font-size: 1.85rem; margin: 0 0 10px; color: var(--gold); }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .c-gold { color: var(--gold); }
+    .c-cyan { color: var(--sapphire); }
+    .c-mint { color: var(--emerald); }
+    .c-rose { color: var(--crimson); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .shot {
+      width: 100%;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="assets/icon_512.png" alt="CrownQuest Royal Icon" />
+        <span>CrownQuest Royal</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Game Modes</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <span class="pill">100% OFFLINE • ZERO ADS • 2-4 PLAYERS</span>
+        <h1>Classic Tabletop Thrills, <span>Reinvented</span> with Strategy.</h1>
+        <p class="lead">
+          Play Pure Classic Royal rules or unleash <strong>CrownQuest Twist</strong> featuring protective Cyan Shields,
+          Amber +2 Warp Boosts, and Mercy Crown rescues — plus a full <strong>Serpents &amp; Ladders 100</strong> bonus game.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#features">Explore Twist Mechanics</a>
+          <a class="btn btn-secondary" href="privacy-policy.html">Read Privacy Policy</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-banner" src="assets/banner_1024x500.png" alt="CrownQuest Royal Feature Banner" />
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Why Players Love CrownQuest Royal</h2>
+      <p class="sub">Crafted for smooth family Pass-and-Play nights and solo matches against Master Tactician AI bots.</p>
+      <div class="grid">
+        <div class="card">
+          <h3 class="c-cyan">Cyan Shield Immunity</h3>
+          <p>Land on corner Shield squares to protect your pawn with a 1-hit barrier that shatters incoming capture attempts.</p>
+        </div>
+        <div class="card">
+          <h3 class="c-gold">Amber +2 Warp Tiles</h3>
+          <p>Hit high-speed Boost pads around outer bends to catapult forward two extra spaces and set up surprise captures.</p>
+        </div>
+        <div class="card">
+          <h3 class="c-mint">Mercy Crown Rescue</h3>
+          <p>Never get locked in your Home Yard all match — three consecutive dry rolls unlock an instant Royal 6 release.</p>
+        </div>
+        <div class="card">
+          <h3 class="c-rose">Bonus: Serpents 100</h3>
+          <p>Switch anytime to a crisp 10x10 Serpents &amp; Ladders arena with defensive Shield squares on 19, 36, 61, and 84.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>Inside the Pocket Arena</h2>
+      <p class="sub">Designed with high-contrast tabletop themes (Royal Obsidian, Emerald Palace, and Ivory Marble).</p>
+      <div class="gallery">
+        <img class="shot" src="assets/screenshot_01_lobby.png" alt="Match Lobby" />
+        <img class="shot" src="assets/screenshot_02_crown_arena.png" alt="Crown Board Arena" />
+        <img class="shot" src="assets/screenshot_03_serpents_arena.png" alt="Serpents 100 Arena" />
+        <img class="shot" src="assets/screenshot_04_ranks_rules.png" alt="Ranks and Handbook" />
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2027 Eng. Lalith Prasanna Madanayake • Sisaara Engineers Private Limited (Colombo, Sri Lanka)</div>
+      <div>
+        <a href="privacy-policy.html">Privacy Policy</a> &nbsp;•&nbsp;
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
